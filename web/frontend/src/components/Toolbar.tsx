@@ -1,11 +1,9 @@
-import { useState } from 'react'
-
 interface ToolbarProps {
   onToolChange?: (tool: string) => void
+  currentTool?: string
 }
 
-const Toolbar = ({ onToolChange }: ToolbarProps) => {
-  const [selectedTool, setSelectedTool] = useState('brush')
+const Toolbar = ({ onToolChange, currentTool = 'brush' }: ToolbarProps) => {
 
   const tools = [
     { 
@@ -64,7 +62,6 @@ const Toolbar = ({ onToolChange }: ToolbarProps) => {
   ]
 
   const handleToolClick = (toolId: string) => {
-    setSelectedTool(toolId)
     onToolChange?.(toolId)
   }
 
@@ -76,7 +73,7 @@ const Toolbar = ({ onToolChange }: ToolbarProps) => {
             key={tool.id}
             onClick={() => handleToolClick(tool.id)}
             className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 ${
-              selectedTool === tool.id
+              currentTool === tool.id
                 ? 'bg-primary text-white shadow-lg scale-110'
                 : 'bg-white text-gray-700 hover:bg-gray-100 hover:scale-105'
             }`}

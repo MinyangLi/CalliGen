@@ -1,0 +1,42 @@
+{
+  "experiment": "wenkai_cfm_pixel_unet_s42_v1",
+  "data_root": "/data/CalliGen_czy/experiments/wenkai_cfm_pixel_unet_s42_v1",
+  "font": "/data/CalliGen_czy/fonts/LXGWWenKai-Regular.ttf",
+  "seed": 42,
+  "model": {
+    "sample_size": 512,
+    "in_channels": 2,
+    "out_channels": 1,
+    "block_out_channels": [64, 128, 256, 384, 512],
+    "down_block_types": ["DownBlock2D", "DownBlock2D", "DownBlock2D", "DownBlock2D", "AttnDownBlock2D"],
+    "up_block_types": ["AttnUpBlock2D", "UpBlock2D", "UpBlock2D", "UpBlock2D", "UpBlock2D"],
+    "layers_per_block": 2,
+    "attention_head_dim": 64,
+    "norm_num_groups": 32,
+    "act_fn": "silu",
+    "resnet_time_scale_shift": "scale_shift",
+    "time_embedding_type": "positional",
+    "center_input_sample": false,
+    "dropout": 0.0
+  },
+  "training": {
+    "max_steps": 100000,
+    "global_batch": 16,
+    "batch_per_gpu": 8,
+    "gradient_accumulation": 1,
+    "workers_per_gpu": 4,
+    "learning_rate": 0.0001,
+    "minimum_learning_rate": 0.00001,
+    "warmup_steps": 2000,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.999],
+    "ema_decay": 0.999,
+    "gradient_clip": 1.0,
+    "validation_interval": 1000,
+    "log_interval": 25,
+    "precision": "bf16"
+  },
+  "sampling": {"method": "euler", "steps": 32, "time_scale": 1000.0, "seed": 42},
+  "preflight_steps": 200,
+  "quality_targets": {"l1_max": 0.02, "ssim_min": 0.95, "ink_iou_min": 0.85}
+}

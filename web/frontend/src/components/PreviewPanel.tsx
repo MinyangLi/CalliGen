@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface PreviewPanelProps {
   generatedImage: string | null
@@ -13,23 +13,30 @@ const PreviewPanel = ({
   hasContent = false,
   onGenerateFont
 }: PreviewPanelProps) => {
-  const [selectedStyle, setSelectedStyle] = useState('汉仪瘦金书简')
+  const [selectedStyle, setSelectedStyle] = useState('')
+  const [availableStyles, setAvailableStyles] = useState<Array<{id: string; name: string; description: string}>>([])
+  const [serviceError, setServiceError] = useState('')
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/styles', { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('生成服务暂不可用')
+        const result = await response.json()
+        if (!Array.isArray(result.styles) || !result.styles.length) throw new Error('暂无可用风格')
+        setAvailableStyles(result.styles)
+        setSelectedStyle(result.styles[0].id)
+      })
+      .catch(error => {
+        if (error.name !== 'AbortError') setServiceError('生成服务暂不可用，请稍后刷新页面。')
+      })
+    return () => controller.abort()
+  }, [])
   
-  const styles = [
-    { name: '汉仪瘦金书简', description: 'Slim Gold Script style with elegant and refined strokes.' },
-    { name: '方正隶书简体', description: 'Bold and powerful Li style with strong strokes, emphasizing structure and clarity.' },
-
-    { name: '方正硬笔行书简体', description: 'Hard-pen style mimicking ballpoint or fountain pen writing with consistent stroke width.' },
-
-    { name: '鼎猎珠海体', description: 'Decorative seal script style inspired by ancient bronze inscriptions.' },
-    { name: '演示秋鸿楷', description: 'Demonstration style inspired by the elegant strokes of autumn swallows.' }
-
-  ]
-
-  const currentStyleDescription = styles.find(s => s.name === selectedStyle)?.description || ''
+  const styles = availableStyles
+  const currentStyleDescription = styles.find(s => s.id === selectedStyle)?.description || ''
 
   const handleGenerateClick = () => {
-    if (hasContent && onGenerateFont) {
+    if (hasContent && selectedStyle && onGenerateFont) {
       onGenerateFont(selectedStyle)
     }
   }
@@ -56,10 +63,10 @@ const PreviewPanel = ({
         <div className="flex flex-wrap gap-2">
           {styles.map((style) => (
             <button
-              key={style.name}
-              onClick={() => setSelectedStyle(style.name)}
+              key={style.id}
+              onClick={() => setSelectedStyle(style.id)}
               className={`px-4 py-2 rounded-full border-2 text-sm font-medium transition-colors ${
-                selectedStyle === style.name
+                selectedStyle === style.id
                   ? 'border-primary bg-primary text-white hover:bg-primary/90'
                   : 'border-gray-300 bg-white text-gray-700 hover:border-primary hover:text-primary'
               }`}
@@ -68,6 +75,7 @@ const PreviewPanel = ({
             </button>
           ))}
         </div>
+        {serviceError && <p role="alert" className="mt-2 text-red-600 text-sm">{serviceError}</p>}
         {/* 风格描述 */}
         {currentStyleDescription && (
           <div className="mt-2 h-10 flex items-center">
@@ -79,12 +87,11 @@ const PreviewPanel = ({
       </div>
 
       {/* 画布容器 - 固定大小 */}
-      <div className="w-[500px] h-[500px] flex items-center justify-center flex-shrink-0">
+      <div className="w-[500px] min-h-[500px] flex items-center justify-center flex-shrink-0">
         {isGenerating ? (
           <div className="text-center space-y-4">
             <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto"></div>
-            <p className="text-gray-600 font-medium">Connecting to HPC and generating your calligraphy...</p>
-            <p className="text-xs text-gray-500">This may take 2-3 minutes</p>
+            <p className="text-gray-600 font-medium">正在生成书法笔画…</p>
           </div>
         ) : generatedImage ? (
           <div className="w-full max-w-2xl space-y-4">
@@ -104,7 +111,7 @@ const PreviewPanel = ({
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-lg border-2 border-primary p-8 w-full h-full flex items-center justify-center">
+          <div className="bg-white rounded-lg border-2 border-primary p-8 w-full min-h-[500px] flex items-center justify-center">
             <div className="text-center space-y-1">
               <div className="mx-auto w-64 h-64 relative flex items-center justify-center">
                 <img 
@@ -130,9 +137,9 @@ const PreviewPanel = ({
       <div className="w-[500px] mt-6 mb-4 flex-shrink-0">
         <button 
           onClick={handleGenerateClick}
-          disabled={!hasContent || isGenerating}
+          disabled={!hasContent || !selectedStyle || isGenerating}
           className={`w-full py-3 rounded-full text-base font-semibold flex items-center justify-center space-x-2 transition-colors ${
-            hasContent && !isGenerating
+            hasContent && !!selectedStyle && !isGenerating
               ? 'bg-secondary text-white hover:bg-primary cursor-pointer' 
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}

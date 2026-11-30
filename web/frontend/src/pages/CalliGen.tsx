@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import DrawingCanvas from '../components/DrawingCanvas'
 import PreviewPanel from '../components/PreviewPanel'
 import Toolbar from '../components/Toolbar'
@@ -7,12 +7,14 @@ import Toolbar from '../components/Toolbar'
 type CanvasMethods = {
   getCanvasImage: (includeReference?: boolean) => Promise<string | null>;
   getCompositeImage: () => Promise<string | null>;
+  loadImage: (url: string) => Promise<void>;
 }
 
 const CalliGen = () => {
   const [canvasData, setCanvasData] = useState<string | null>(null)
   const [generatedImage, setGeneratedImage] = useState<string | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [currentTool, setCurrentTool] = useState('brush')
   const [, setMode] = useState<'draw' | 'bg'>('draw')
   
@@ -38,6 +40,9 @@ const CalliGen = () => {
 
     setIsGenerating(true)
     setGeneratedImage(null)
+    setErrorMessage('')
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 90000)
     
     try {
       console.log('开始AI生成，风格:', style)
@@ -69,6 +74,7 @@ const CalliGen = () => {
       
       const response = await fetch('/api/generate-font', {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
         },
@@ -86,65 +92,47 @@ const CalliGen = () => {
       } else {
         const errorData = await response.json()
         console.error('生成失败:', errorData.error)
-        alert(`生成失败: ${errorData.error}`)
+        setErrorMessage(errorData.error || '生成失败，请重试')
       }
     } catch (error) {
       console.error('AI生成错误:', error)
-      alert('生成失败，请检查网络连接和后端服务')
+      setErrorMessage(error instanceof Error && error.name === 'AbortError'
+        ? '生成超时，请稍后重试' : '生成失败，请检查连接后重试')
     } finally {
+      window.clearTimeout(timeout)
       setIsGenerating(false)
     }
   }
 
   // 🆕 处理Canvas方法引用
-  const handleCanvasMethodsReady = (methods: CanvasMethods) => {
+  const handleCanvasMethodsReady = useCallback((methods: CanvasMethods) => {
     console.log('✅ Canvas 方法已就绪');
     drawingCanvasRef.current = methods;
-  }
+  }, [])
 
   // 🆕 增强的Canvas变化处理
   const handleCanvasChange = (dataUrl: string) => {
     console.log('🎨 Canvas 数据变化:', dataUrl ? `有数据 (${dataUrl.length} 字符)` : '无数据');
     setCanvasData(dataUrl);
     
-    // 🔥 如果没有数据但有canvas引用，尝试强制获取
-    if (!dataUrl && drawingCanvasRef.current) {
-      console.log('🔄 尝试从canvas引用获取数据...');
-      drawingCanvasRef.current.getCanvasImage(false).then(result => {
-        if (result && result !== dataUrl) {
-          console.log('✅ 从canvas引用获取到数据:', result.length);
-          setCanvasData(result);
-        }
-      }).catch(err => {
-        console.warn('获取canvas数据失败:', err);
-      });
-    }
   }
 
-  // 🆕 在组件挂载后尝试获取初始数据
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!canvasData && drawingCanvasRef.current) {
-        console.log('🔄 组件挂载后尝试获取初始canvas数据...');
-        drawingCanvasRef.current.getCanvasImage(false).then(result => {
-          if (result) {
-            console.log('✅ 获取到初始canvas数据:', result.length);
-            setCanvasData(result);
-          }
-        }).catch(err => {
-          console.warn('获取初始canvas数据失败:', err);
-        });
-      }
-    }, 1000); // 1秒后尝试获取
-
-    return () => clearTimeout(timer);
-  }, [canvasData]);
+  const loadExample = async (name: string) => {
+    setCurrentTool('brush')
+    setErrorMessage('')
+    try {
+      await drawingCanvasRef.current?.loadImage(`/api/examples/${encodeURIComponent(name)}`)
+    } catch {
+      setErrorMessage('示例加载失败，请重试')
+    }
+  }
 
   return (
     <div className="flex h-[calc(100vh-4rem)]">
       {/* 左侧工具栏 */}
       <div className="border-r border-gray-200">
         <Toolbar 
+          currentTool={currentTool}
           onToolChange={setCurrentTool}
         />
       </div>
@@ -164,16 +152,17 @@ const CalliGen = () => {
             }`}>
               {currentTool === 'template' ? 'Template Mode' : 'Drawing Mode'}
             </span>
-            {/* 🆕 调试信息 */}
-            <span className={`px-2 py-1 text-xs rounded-full ${
-              canvasData ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-            }`}>
-              {canvasData ? '✅ 有数据' : '❌ 无数据'}
-            </span>
           </div>
         </div>
         
-        <div className="flex-1 overflow-hidden">
+        <div className="px-6 py-2 flex items-center gap-2 text-sm">
+          <span className="text-gray-600">载入示例：</span>
+          {['永', '水', '书法'].map(name => (
+            <button key={name} onClick={() => loadExample(name)} disabled={isGenerating}
+              className="px-3 py-1 border rounded-full hover:bg-orange-50 disabled:opacity-50">{name}</button>
+          ))}
+        </div>
+        <div className="flex-1 overflow-auto">
           <DrawingCanvas 
             onCanvasChange={handleCanvasChange} // 🆕 使用增强的处理函数
             currentTool={currentTool}
@@ -194,10 +183,11 @@ const CalliGen = () => {
         </div>
         
         <div className="flex-1 overflow-auto">
+          {errorMessage && <p role="alert" className="mx-6 mt-4 p-3 bg-red-50 text-red-700 rounded">{errorMessage}</p>}
           <PreviewPanel 
             generatedImage={generatedImage} 
             isGenerating={isGenerating}
-            hasContent={!!canvasData || !!drawingCanvasRef.current} // 🆕 双重检查
+            hasContent={!!canvasData || currentTool === 'template'}
             onGenerateFont={(style) => {
               console.log('🎯 PreviewPanel 调用生成函数:', style);
               handleGenerateFont(style);

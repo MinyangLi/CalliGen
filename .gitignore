@@ -1,0 +1,54 @@
+.venv/
+.browser-libs/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.pyc
+
+# Local environment files; keep distributable templates.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Models and generated datasets/results.
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+data/
+data_multi/
+pix2pix_runs/
+pix2pix_resnet_out/
+outputs/
+
+# Frontend dependencies and production build.
+web/frontend/node_modules/
+web/frontend/dist/
+
+# Experiment outputs change while background training is running.
+# Keep Python/shell sources, documentation, requirements and input configs.
+/experiment/**/*.log
+/experiment/**/*.jsonl
+/experiment/**/*.csv
+/experiment/**/*.lock
+/experiment/**/*.png
+/experiment/**/*.svg
+/experiment/**/*.tmp
+/experiment/**/checkpoints/
+/experiment/**/failures/
+/experiment/**/results/
+/experiment/**/demo/
+/experiment/**/preview_demo/
+/experiment/**/side_best_preview_*/
+
+# Root-level experiment JSON files are runtime state/audits, except configs.
+/experiment/EXP[0-9][0-9]/*.json
+!/experiment/EXP[0-9][0-9]/config*.json
+
+# Font candidates' common character list and provenance report are source assets.
+# Their rendered PNG comparison is excluded by the output patterns above.

@@ -1,0 +1,21 @@
+{
+  "base_config": "../EXP01/config.json",
+  "experiment": "wenkai_cfm_consistency_s42_v1",
+  "data_root": "/data/CalliGen_czy/experiments/wenkai_cfm_consistency_s42_v1",
+  "dataset_root": "/data/CalliGen_czy/experiments/wenkai_cfm_pixel_unet_s42_v1/data",
+  "initial_checkpoint": "/data/CalliGen_czy/experiments/wenkai_cfm_pixel_unet_s42_v1/checkpoints/best.pt",
+  "initial_sha256": "12ec8deba5f069b79e4d55690d8ca2d0e9a281b37120836bb134d07a319f1894",
+  "manifest_sha256": "fda01671e854826ba0e95232a2c8083cbcf3e735b802fcd1db31f0bba75c370e",
+  "extractor_checkpoint": "/data/CalliGen_czy/experiments/wenkai_cfm_pixel_unet_s42_v1/pretrained/centerline-extractor-v2.pt",
+  "training": {
+    "max_steps": 5000,
+    "learning_rate": 0.00002,
+    "minimum_learning_rate": 0.000002,
+    "warmup_steps": 200,
+    "validation_interval": 1000,
+    "log_interval": 25
+  },
+  "consistency": {"weight": 0.01, "ramp_steps": 1000, "minimum_time": 0.5, "size": 256, "tolerance": 1, "epsilon": 0.000001},
+  "early_stopping": {"patience": 3, "l1_relative_improvement": 0.005, "geometry_absolute_improvement": 0.001},
+  "preflight_steps": 200
+}

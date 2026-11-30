@@ -1,0 +1,197 @@
+{
+  "created_at": "2026-11-30T03:32:17.060449+00:00",
+  "source_commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "required_characters_file": "/home/czy/CalliGen/unique_chars.json",
+  "required_characters_sha256": "e790e1897689131b78ba369fcdb4f7ef8d638ff67819b1008cf40a47853393ef",
+  "required_count": 3502,
+  "fonts": [
+    {
+      "directory": "ZhiMangXing",
+      "family": "Zhi Mang Xing",
+      "style": "行书",
+      "label": "志莽行书",
+      "slug": "zhimangxing",
+      "filename": "ZhiMangXing-Regular.ttf",
+      "expected_blob": "d037d1f00395175de01de33e62957c30a008a1b1",
+      "expected_size": 4063532,
+      "source_repository": "google/fonts",
+      "source_commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+      "source_page": "https://github.com/google/fonts/tree/5026800714d07231937d92eb4cceabf06e05d74e/ofl/zhimangxing",
+      "license": "SIL Open Font License 1.1",
+      "files": {
+        "ZhiMangXing-Regular.ttf": {
+          "path": "/data/CalliGen_czy/fonts/ZhiMangXing/ZhiMangXing-Regular.ttf",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/zhimangxing/ZhiMangXing-Regular.ttf",
+          "bytes": 4063532,
+          "sha256": "644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969",
+          "git_blob_sha1": "d037d1f00395175de01de33e62957c30a008a1b1"
+        },
+        "OFL.txt": {
+          "path": "/data/CalliGen_czy/fonts/ZhiMangXing/OFL.txt",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/zhimangxing/OFL.txt",
+          "bytes": 4397,
+          "sha256": "10947328199e369a3e6b4a67e8e5507ed99d5bbb264a1f156415aa9b665e4d15",
+          "git_blob_sha1": "8e1e6c70cd7fad5b34f6337c694fed96b5e38884"
+        },
+        "METADATA.pb": {
+          "path": "/data/CalliGen_czy/fonts/ZhiMangXing/METADATA.pb",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/zhimangxing/METADATA.pb",
+          "bytes": 608,
+          "sha256": "a3319526a687b010f28e79bc5fef7072005be36615224df60df37847b2ef0c78",
+          "git_blob_sha1": "835719cc225c3d3e567a683a4dbb05e84e4ab1c7"
+        },
+        "DESCRIPTION.en_us.html": {
+          "path": "/data/CalliGen_czy/fonts/ZhiMangXing/DESCRIPTION.en_us.html",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/zhimangxing/DESCRIPTION.en_us.html",
+          "bytes": 343,
+          "sha256": "c5722e4f8c31b05748c9ea62077a1bce67685786110af36ba9f500ea4917d6bd",
+          "git_blob_sha1": "50709314e3473ca5ec30428ff7f34d1fab743e78"
+        }
+      },
+      "name_records": {
+        "1": [
+          "Zhi Mang Xing",
+          "钟齐志莽行书"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "4": [
+          "Zhi Mang Xing Regular"
+        ],
+        "5": [
+          "Version 2.001"
+        ],
+        "6": [
+          "ZhiMangXing-Regular"
+        ],
+        "16": [],
+        "17": []
+      },
+      "unicode_codepoints": 7015,
+      "glyph_count": 7017,
+      "required_count": 3502,
+      "covered_count": 3500,
+      "missing_characters": [
+        "瞭",
+        "啰"
+      ],
+      "blank_mapped_characters": [],
+      "coverage_fraction": 0.9994288977727013
+    },
+    {
+      "directory": "LiuJianMaoCao",
+      "family": "Liu Jian Mao Cao",
+      "style": "草书",
+      "label": "Liu Jian Mao Cao",
+      "slug": "liujianmaocao",
+      "filename": "LiuJianMaoCao-Regular.ttf",
+      "expected_blob": "f380deef04a5ee6d5af2c6fba60d1613d831c1aa",
+      "expected_size": 4951804,
+      "source_repository": "google/fonts",
+      "source_commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+      "source_page": "https://github.com/google/fonts/tree/5026800714d07231937d92eb4cceabf06e05d74e/ofl/liujianmaocao",
+      "license": "SIL Open Font License 1.1",
+      "files": {
+        "LiuJianMaoCao-Regular.ttf": {
+          "path": "/data/CalliGen_czy/fonts/LiuJianMaoCao/LiuJianMaoCao-Regular.ttf",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/liujianmaocao/LiuJianMaoCao-Regular.ttf",
+          "bytes": 4951804,
+          "sha256": "cab396b91a5b7c0b4005a35891180d06e6751f5ac261fe680aec65c1ae209033",
+          "git_blob_sha1": "f380deef04a5ee6d5af2c6fba60d1613d831c1aa"
+        },
+        "OFL.txt": {
+          "path": "/data/CalliGen_czy/fonts/LiuJianMaoCao/OFL.txt",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/liujianmaocao/OFL.txt",
+          "bytes": 4406,
+          "sha256": "ff56684b0212481e7c3886c26d5a655de9b211c8119e5ccc756138a97b066acc",
+          "git_blob_sha1": "39751fc29a1f782e5726d7a3a7e3c648c186f536"
+        },
+        "METADATA.pb": {
+          "path": "/data/CalliGen_czy/fonts/LiuJianMaoCao/METADATA.pb",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/liujianmaocao/METADATA.pb",
+          "bytes": 1020,
+          "sha256": "22725c680fa61f8facbedbeb668292454214c740050e16f1c89a9c66ddcb2538",
+          "git_blob_sha1": "e76e47c84e5b8e70bae8c33736bc1d251f6b814e"
+        },
+        "DESCRIPTION.en_us.html": {
+          "path": "/data/CalliGen_czy/fonts/LiuJianMaoCao/DESCRIPTION.en_us.html",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/liujianmaocao/DESCRIPTION.en_us.html",
+          "bytes": 511,
+          "sha256": "835890290d62ba477f46dbebedda33e71335da2a7b5e2ea664f6c84038ae086b",
+          "git_blob_sha1": "830bbadf44f60d821e1b9c6695e1c9d12639314c"
+        }
+      },
+      "name_records": {
+        "1": [
+          "Liu Jian Mao Cao",
+          "钟齐流江毛笔草体"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "4": [
+          "Liu Jian Mao Cao Regular"
+        ],
+        "5": [
+          "Version 1.003"
+        ],
+        "6": [
+          "LiuJianMaoCao-Regular"
+        ],
+        "16": [],
+        "17": []
+      },
+      "unicode_codepoints": 7015,
+      "glyph_count": 7018,
+      "required_count": 3502,
+      "covered_count": 3500,
+      "missing_characters": [
+        "瞭",
+        "啰"
+      ],
+      "blank_mapped_characters": [],
+      "coverage_fraction": 0.9994288977727013
+    }
+  ],
+  "wenkai_reference": {
+    "path": "/data/CalliGen_czy/fonts/LXGWWenKai-Regular.ttf",
+    "name_records": {
+      "1": [
+        "LXGW WenKai",
+        "霞鶩文楷",
+        "霞鹜文楷"
+      ],
+      "2": [
+        "Regular"
+      ],
+      "4": [
+        "LXGW WenKai"
+      ],
+      "5": [
+        "Version 1.530; October 18, 2026"
+      ],
+      "6": [
+        "LXGWWenKai-Regular"
+      ],
+      "16": [],
+      "17": []
+    },
+    "unicode_codepoints": 46926,
+    "glyph_count": 47336,
+    "required_count": 3502,
+    "covered_count": 3502,
+    "missing_characters": [],
+    "blank_mapped_characters": [],
+    "coverage_fraction": 1.0
+  },
+  "common_covered_count": 3500,
+  "common_characters_file": "/home/czy/CalliGen/experiment/font_candidates/common_characters.json",
+  "comparison_image": "/home/czy/CalliGen/experiment/font_candidates/font_comparison.png",
+  "notes": [
+    "本次只准备字体资产、覆盖报告和样张，没有使用GPU或启动训练。",
+    "缺字不会回退到其他字体，以免污染目标字体；后续可采用共同覆盖字表做公平对照。",
+    "现有EXP01的字体哈希与覆盖检查固定为文楷；新字体需要独立实验配置和数据根目录。",
+    "行书、草书的连笔与省笔需要在后续制作数据时重新检查骨架质量。"
+  ]
+}

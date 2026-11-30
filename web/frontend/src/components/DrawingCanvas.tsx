@@ -18,6 +18,7 @@ interface DrawingCanvasProps {
   onCanvasMethodsReady?: (methods: {
     getCanvasImage: (includeReference?: boolean) => Promise<string | null>; // 🆕 也改为异步
     getCompositeImage: () => Promise<string | null>;
+    loadImage: (url: string) => Promise<void>;
   }) => void
 }
 
@@ -237,15 +238,43 @@ const getCanvasImage = useCallback(async (includeReference = false) => {
   return exportCanvas.toDataURL('image/png');
 }, [getCompositeImage]); // 现在 getCompositeImage 已经定义了
 
+const loadImage = useCallback((url: string) => new Promise<void>((resolve, reject) => {
+  const image = new Image()
+  image.onload = () => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) { reject(new Error('画布未就绪')); return }
+    ctx.save()
+    ctx.globalCompositeOperation = 'source-over'
+    ctx.globalAlpha = 1
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    const ratio = Math.min(canvas.width / image.width, canvas.height / image.height)
+    const width = image.width * ratio, height = image.height * ratio
+    ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height)
+    ctx.restore()
+    setPathPoints([])
+    setSelectedPoint(null)
+    setReferenceLayers([])
+    backgroundImageRef.current = ctx.getImageData(0, 0, canvas.width, canvas.height)
+    onCanvasChange(canvas.toDataURL('image/png'))
+    resolve()
+  }
+  image.onerror = () => reject(new Error('示例加载失败'))
+  image.src = url
+}), [onCanvasChange])
+
 // 通知父组件方法已就绪
 useEffect(() => {
   if (onCanvasMethodsReady) {
     onCanvasMethodsReady({
       getCanvasImage,
-      getCompositeImage
+      getCompositeImage,
+      loadImage
     });
   }
-}, [getCanvasImage, getCompositeImage, onCanvasMethodsReady]);
+}, [getCanvasImage, getCompositeImage, loadImage, onCanvasMethodsReady]);
 // 🆕 在刚才添加的方法之后，继续添加：
 
 
