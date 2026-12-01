@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 interface PreviewPanelProps {
   generatedImage: string | null
+  generatedStyle: string | null
   isGenerating: boolean
   hasContent?: boolean
   onGenerateFont?: (style: string) => void
@@ -9,6 +10,7 @@ interface PreviewPanelProps {
 
 const PreviewPanel = ({ 
   generatedImage, 
+  generatedStyle,
   isGenerating, 
   hasContent = false,
   onGenerateFont
@@ -24,7 +26,8 @@ const PreviewPanel = ({
         const result = await response.json()
         if (!Array.isArray(result.styles) || !result.styles.length) throw new Error('暂无可用风格')
         setAvailableStyles(result.styles)
-        setSelectedStyle(result.styles[0].id)
+        setSelectedStyle(result.styles.some((style: {id: string}) => style.id === result.default_style)
+          ? result.default_style : result.styles[0].id)
       })
       .catch(error => {
         if (error.name !== 'AbortError') setServiceError('生成服务暂不可用，请稍后刷新页面。')
@@ -34,6 +37,7 @@ const PreviewPanel = ({
   
   const styles = availableStyles
   const currentStyleDescription = styles.find(s => s.id === selectedStyle)?.description || ''
+  const generatedStyleName = styles.find(s => s.id === generatedStyle)?.name || generatedStyle || ''
 
   const handleGenerateClick = () => {
     if (hasContent && selectedStyle && onGenerateFont) {
@@ -45,7 +49,7 @@ const PreviewPanel = ({
     if (generatedImage) {
       const link = document.createElement('a')
       link.href = generatedImage
-      link.download = `calligraphy-${selectedStyle}-${Date.now()}.png`
+      link.download = `calligraphy-${generatedStyle || 'result'}-${Date.now()}.png`
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -65,6 +69,7 @@ const PreviewPanel = ({
             <button
               key={style.id}
               onClick={() => setSelectedStyle(style.id)}
+              disabled={isGenerating}
               className={`px-4 py-2 rounded-full border-2 text-sm font-medium transition-colors ${
                 selectedStyle === style.id
                   ? 'border-primary bg-primary text-white hover:bg-primary/90'
@@ -95,9 +100,11 @@ const PreviewPanel = ({
           </div>
         ) : generatedImage ? (
           <div className="w-full max-w-2xl space-y-4">
+            {generatedStyleName && <p className="text-sm text-gray-600">生成字体：{generatedStyleName}</p>}
             <img
               src={generatedImage}
               alt="Generated Calligraphy"
+              data-style={generatedStyle || undefined}
               className="w-full border-2 border-primary rounded-lg shadow-lg"
             />
             {/* 🆕 修改：只保留Download按钮，居中显示，减少间距 */}

@@ -1,0 +1,53 @@
+{
+  "experiment": "exp04_mopd_s42_v1",
+  "base_config": "../EXP01/config.json",
+  "data_root": "/data/CalliGen_czy/experiments/exp04_mopd_s42_v1",
+  "gpus": [0, 1, 2, 3],
+  "seed": 42,
+  "character_file": "/home/czy/CalliGen/experiment/font_candidates/common_characters.json",
+  "character_sha256": "57d813e563ee0a644a252c3a5d21650c388af0e8de684c3b5efe1b13108ea867",
+  "preflight_steps": 30,
+  "model": {"num_class_embeds": 3},
+  "training": {
+    "warmup_steps": 2000, "arm_steps": 3000,
+    "global_batch": 24, "per_style_batch": 8,
+    "batch_per_gpu": 2, "gradient_accumulation": 1,
+    "workers_per_gpu": 2,
+    "learning_rate": 0.00002, "minimum_learning_rate": 0.000002,
+    "lr_warmup_steps": 200, "weight_decay": 0.01,
+    "betas": [0.9, 0.999], "ema_decay": 0.999, "gradient_clip": 1,
+    "validation_interval": 500, "log_interval": 25,
+    "precision": "bf16", "kd_ramp_steps": 300,
+    "kd_weight": 1.0, "distill_states": 4
+  },
+  "retention": {"l1_ratio_max": 1.05, "ssim_drop_max": 0.005,
+    "ink_iou_drop_max": 0.02, "geometry_f1_drop_max": 0.01},
+  "reference": {
+    "repository": "https://github.com/ali-vilab/DiffusionOPD",
+    "commit": "0c85bf0193a6da24bb1f72152b612d353a154999",
+    "paper": "https://arxiv.org/abs/2605.15055", "license": "Apache-2.0"
+  },
+  "styles": {
+    "wenkai": {
+      "id": "wenkai", "name": "霞鹜文楷", "description": "文楷笔法，保留输入骨架",
+      "dataset_root": "/data/CalliGen_czy/experiments/wenkai_cfm_pixel_unet_s42_v1/data",
+      "manifest_sha256": "fda01671e854826ba0e95232a2c8083cbcf3e735b802fcd1db31f0bba75c370e",
+      "checkpoint": "/data/CalliGen_czy/experiments/wenkai_cfm_consistency_s42_v1/consistency/checkpoints/best.pt",
+      "checkpoint_sha256": "cb3034f5a8d66ab77a02f56682f72c559cf1ba29c71c5b31de52cb5423465399"
+    },
+    "xingshu": {
+      "id": "xingshu", "name": "志莽行书", "description": "行书笔法，保留输入骨架",
+      "dataset_root": "/data/CalliGen_czy/experiments/exp03_cfm_consistency_s42_v1/xingshu/data",
+      "manifest_sha256": "af01c0e138243139bbcff9a5180f79a6ea49c918a90dfb1ac67a36c486e0a9c1",
+      "checkpoint": "/data/CalliGen_czy/experiments/exp03_cfm_consistency_s42_v1/xingshu/checkpoints/best.pt",
+      "checkpoint_sha256": "36ae1cdaaa0d47c62e7ae22e8c57abc263096fe9bde3699b84ea68af51a9f16a"
+    },
+    "caoshu": {
+      "id": "caoshu", "name": "流江毛笔草书", "description": "草书笔法，保留输入骨架",
+      "dataset_root": "/data/CalliGen_czy/experiments/exp03_cfm_consistency_s42_v1/caoshu/data",
+      "manifest_sha256": "701174c6cae53cde1c67da7f931af9841ef2b92863f6a4ad5e80d557b0be9fa4",
+      "checkpoint": "/data/CalliGen_czy/experiments/exp03_cfm_consistency_s42_v1/caoshu/checkpoints/best.pt",
+      "checkpoint_sha256": "6ad9a5b754aee3f929064eca2653a7ba8ce44785f178129e0b8aaa08f4be6eac"
+    }
+  }
+}

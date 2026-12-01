@@ -75,6 +75,7 @@ def create_app(checkpoint=None, device=None):
     def health():
         runner = application.state.runner
         return {"status": "ok", "style": runner.style["id"], "step": runner.step,
+                "styles": [style["id"] for style in runner.styles], "default_style": runner.default_style,
                 "metric": runner.metric, "device": str(runner.device),
                 "checkpoint_sha256": runner.sha256,
                 "model_type": runner.model_type,
@@ -82,7 +83,8 @@ def create_app(checkpoint=None, device=None):
 
     @application.get("/api/styles")
     def styles():
-        return {"styles": [application.state.runner.style]}
+        runner = application.state.runner
+        return {"styles": runner.styles, "default_style": runner.default_style}
 
     @application.get("/api/font")
     def font():
@@ -103,18 +105,21 @@ def create_app(checkpoint=None, device=None):
     @application.post("/api/generate-font")
     def generate(payload: GenerateRequest):
         runner = application.state.runner
-        if payload.style not in {runner.style["id"], runner.style["name"]}:
-            return JSONResponse({"error": "此风格尚未训练，请选择可用风格"}, status_code=400)
+        try:
+            style = runner.resolve_style(payload.style)
+        except ValueError as error:
+            return JSONResponse({"error": str(error)}, status_code=400)
         try:
             image = decode_image(payload.image)
         except ValueError as error:
             return JSONResponse({"error": str(error)}, status_code=400)
         try:
             with application.state.lock:
-                output = runner.generate(image)
+                output = runner.generate(image, style=style)
             buffer = BytesIO()
             output.save(buffer, format="PNG")
-            return {"generatedImageUrl": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")}
+            return {"generatedImageUrl": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii"),
+                    "style": style}
         except torch.cuda.OutOfMemoryError:
             torch.cuda.empty_cache()
             return JSONResponse({"error": "模型暂时显存不足，请稍后重试"}, status_code=503)

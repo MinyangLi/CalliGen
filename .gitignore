@@ -50,5 +50,8 @@ web/frontend/dist/
 /experiment/EXP[0-9][0-9]/*.json
 !/experiment/EXP[0-9][0-9]/config*.json
 
+# EXP04 per-arm runtime reports; input configuration stays at the experiment root.
+/experiment/EXP04/*/*.json
+
 # Font candidates' common character list and provenance report are source assets.
 # Their rendered PNG comparison is excluded by the output patterns above.

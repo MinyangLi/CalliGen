@@ -13,6 +13,7 @@ type CanvasMethods = {
 const CalliGen = () => {
   const [canvasData, setCanvasData] = useState<string | null>(null)
   const [generatedImage, setGeneratedImage] = useState<string | null>(null)
+  const [generatedStyle, setGeneratedStyle] = useState<string | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [currentTool, setCurrentTool] = useState('brush')
@@ -40,6 +41,7 @@ const CalliGen = () => {
 
     setIsGenerating(true)
     setGeneratedImage(null)
+    setGeneratedStyle(null)
     setErrorMessage('')
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 90000)
@@ -89,6 +91,7 @@ const CalliGen = () => {
         const result = await response.json()
         console.log('AI生成成功')
         setGeneratedImage(result.generatedImageUrl)
+        setGeneratedStyle(typeof result.style === 'string' ? result.style : style)
       } else {
         const errorData = await response.json()
         console.error('生成失败:', errorData.error)
@@ -186,6 +189,7 @@ const CalliGen = () => {
           {errorMessage && <p role="alert" className="mx-6 mt-4 p-3 bg-red-50 text-red-700 rounded">{errorMessage}</p>}
           <PreviewPanel 
             generatedImage={generatedImage} 
+            generatedStyle={generatedStyle}
             isGenerating={isGenerating}
             hasContent={!!canvasData || currentTool === 'template'}
             onGenerateFont={(style) => {
