@@ -1,5 +1,10 @@
 # CalliGen-Generating-Chinese-Characters-with-Hand-written-Skeleton-and-Font-Stroke-Style
 ![Qualitative Results](assets/qualitative.png)
+
+## Handwriting skeleton extractor
+
+Extract pen centerlines from a glyph image with the [pretrained model and inference CLI](skeleton_extractor/README.md#extract-a-centerline). The [training guide](skeleton_extractor/README.md#train-on-the-released-pairs) includes the paired dataset, training code and test results.
+
 ## Generation
 ### Requirements
 Run the Python commands below from the repository root on the A800 Linux machine. They do not require Slurm, SSH, or `sbatch`.

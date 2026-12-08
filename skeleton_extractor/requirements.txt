@@ -1,0 +1,5 @@
+torch>=2.4
+numpy
+opencv-python-headless
+Pillow>=9.1
+fonttools

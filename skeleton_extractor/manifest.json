@@ -1,0 +1,88 @@
+{
+  "name": "calligen_handwriting_appearance_v2",
+  "pilot": false,
+  "source": "CASIA-OLHWDB 1.1",
+  "source_url": "https://nlpr.ia.ac.cn/databases/handwriting/Online_database.html",
+  "selection_reference": "Make Me a Hanzi medians (selection only; all labels use recorded coordinates)",
+  "group_definitions": {
+    "regular": "same pen-down count as reference and per-stroke geometry/order check",
+    "connected": "fewer pen-downs than reference, with more than half the reference count",
+    "strongly_connected": "at most half the reference pen-down count"
+  },
+  "script_labels_available": false,
+  "height": 256,
+  "width": 256,
+  "heatmap_sigma_px": 1.25,
+  "centerline_convention": "0 foreground / 255 background",
+  "heatmap_convention": "255 center (positive) / 0 background",
+  "path_count": 14289,
+  "pair_count": 107934,
+  "split_group_counts": {
+    "train": {
+      "regular": {
+        "paths": 4200,
+        "pairs": 32600
+      },
+      "connected": {
+        "paths": 4200,
+        "pairs": 32600
+      },
+      "strongly_connected": {
+        "paths": 4200,
+        "pairs": 32600
+      }
+    },
+    "val": {
+      "regular": {
+        "paths": 161,
+        "pairs": 966
+      },
+      "connected": {
+        "paths": 161,
+        "pairs": 966
+      },
+      "strongly_connected": {
+        "paths": 161,
+        "pairs": 966
+      }
+    },
+    "test": {
+      "regular": {
+        "paths": 402,
+        "pairs": 2412
+      },
+      "connected": {
+        "paths": 402,
+        "pairs": 2412
+      },
+      "strongly_connected": {
+        "paths": 402,
+        "pairs": 2412
+      }
+    }
+  },
+  "appearance_counts": {
+    "fine": 13689,
+    "round_ink": 13989,
+    "thick_pointed": 13689,
+    "dry_ink": 13689,
+    "ink_bleed": 13689,
+    "flat_tip": 13689,
+    "high_pressure_range": 12000,
+    "mixed": 12000,
+    "oscillating_width": 1500
+  },
+  "disjoint_fields": [
+    "character",
+    "writer_id"
+  ],
+  "preview_anchors": 12,
+  "human_path_count": 13689,
+  "additional_training_pairs": {
+    "oscillating_width": 1200,
+    "slant": 200,
+    "local_deformation": 200,
+    "layout": 200
+  },
+  "geometric_pairs_using_oscillating_width": 300
+}
